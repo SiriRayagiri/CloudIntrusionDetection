@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Monitoring Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>☁️ Cloud Monitoring & Intrusion Alert Dashboard</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#dashboard">🏠 Dashboard</a></li>
+            <li><a href="#alerts">🚨 Alerts</a></li>
+            <li><a href="#traffic">📈 Traffic</a></li>
+            <li><a href="#logs">📄 Logs</a></li>
+        </ul>
+    </nav>
+
+    <!-- System Status -->
+    <section class="status-section">
+
+        <h2>System Status</h2>
+
+        <div class="status-indicator">
+            <span class="green-dot"></span>
+            <span>Monitoring Active</span>
+        </div>
+
+        <p id="last-updated"></p>
+
+    </section>
+
+    <!-- Dashboard Cards -->
+    <section id="dashboard" class="cards">
+
+        <div class="card">
+            <h3>Total Alerts</h3>
+            <p id="total-alerts">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Critical Alerts</h3>
+            <p id="critical-alerts">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Traffic Spikes</h3>
+            <p id="traffic-spikes">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Cloud Server</h3>
+            <p class="online">🟢 Online</p>
+        </div>
+
+    </section>
+
+    <!-- Recent Alerts -->
+    <section id="alerts" class="alerts-section">
+
+        <h2>Recent Alerts</h2>
+
+        <input
+            type="text"
+            id="searchBox"
+            placeholder="Search by Type or IP Address..."
+        >
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Source IP</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="alerts-table">
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- Traffic Chart -->
+    <section id="traffic" class="traffic-section">
+
+        <h2>Network Traffic</h2>
+
+        <canvas id="trafficChart"></canvas>
+
+    </section>
+
+    <!-- System Logs -->
+    <section id="logs" class="alerts-section">
+
+        <h2>System Logs</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Event</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>10:30</td>
+                    <td>Monitoring Started</td>
+                </tr>
+
+                <tr>
+                    <td>10:45</td>
+                    <td>Port Scan Detected</td>
+                </tr>
+
+                <tr>
+                    <td>11:00</td>
+                    <td>Brute Force Attack Blocked</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Cloud Monitoring & Intrusion Alert Dashboard |
+            Mini Project | Anurag University
+        </p>
+
+    </footer>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
